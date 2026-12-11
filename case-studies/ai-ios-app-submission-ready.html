@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI iOS app built to submission-ready · S.A. Rafae Musharraf</title>
+<meta name="description" content="Visa Buddy: a native SwiftUI app with a fail-closed spend cap, purchase checks moved to the server and a one-command release pipeline. Never submitted to App Review; no users.">
+<meta name="author" content="S.A. Rafae Musharraf">
+<link rel="canonical" href="https://rafaemush.github.io/case-studies/ai-ios-app-submission-ready.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="An AI iOS app built to submission-ready · S.A. Rafae Musharraf">
+<meta property="og:description" content="Visa Buddy: a native SwiftUI app with a fail-closed spend cap, purchase checks moved to the server and a one-command release pipeline. Never submitted to App Review; no users.">
+<meta property="og:url" content="https://rafaemush.github.io/case-studies/ai-ios-app-submission-ready.html">
+<meta name="theme-color" content="#0f5f52">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span aria-hidden="true">&gt;_</span>S.A. Rafae Musharraf</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="../index.html#lanes">Services</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#how">How I work</a></li>
+        <li><a href="../index.html#oss">Open source</a></li>
+        <li><a href="../index.html#hire">Hire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <header class="cs-head">
+      <p class="crumb"><a href="../index.html#work">Case studies</a> / 07</p>
+      <p class="eyebrow">Web and iOS builds</p>
+      <h1>An AI iOS app built to submission-ready</h1>
+      <p class="lede">Visa Buddy: a native SwiftUI app with a fail-closed spend cap, purchase checks moved to the server and a one-command release pipeline.</p>
+      <p class="status"><b>Status</b>Never submitted to App Review. Paused before App Store submission; no users.</p>
+    </header>
+    <div class="cs-body">
+      <div class="cs-main">
+        <section aria-labelledby="h-problem">
+          <h2 id="h-problem">Problem</h2>
+          <p>An AI subscription app can fail at launch in three ways: model spend with no ceiling, purchases trusted on the device, and store requirements found only at review.</p><p>The goal was an app that would not need rework to pass those three checks.</p>
+        </section>
+        <section aria-labelledby="h-done">
+          <h2 id="h-done">What was done</h2>
+        <ul>
+          <li>Built Visa Buddy, a native SwiftUI AI app (Supabase auth and storage, Claude behind a server-side proxy, StoreKit 2 subscriptions, a widget and an offline demo mode), to submission-ready. Paused before App Store submission; no users.</li>
+          <li>Built a fail-closed LLM cost cap with per-user and overall daily limits that reserves the worst-case cost before each call and settles it after. Not yet run in production.</li>
+          <li>Built App Store requirements into an AI subscription app: consent before the first model call, in-app account deletion, Restore and terms on the paywall, and a privacy manifest. The app has not been through App Store review.</li>
+          <li>Built a one-command iOS release pipeline (cloud signing, xcodebuild upload, tag-to-TestFlight in GitHub Actions), not yet run against App Store Connect.</li>
+        </ul>
+        </section>
+        <section aria-labelledby="h-result">
+          <h2 id="h-result">Measured result</h2>
+        <ul class="results">
+          <li>Built a frozen, deterministic eval harness for an AI assistant that runs on every commit.</li>
+          <li>In a self-audit of my Supabase backend, found and fixed a paywall bypass and a way to exhaust other users' quotas, and moved purchase checks to server-side receipt verification. Fixed in code; live verification pending.</li>
+        </ul>
+        </section>
+        <section aria-labelledby="h-stack">
+          <h2 id="h-stack">Stack</h2>
+          <p>Swift and SwiftUI, StoreKit 2, WidgetKit, Supabase auth, storage and edge functions, Claude behind a server-side proxy, GitHub Actions.</p>
+        </section>
+        <section aria-labelledby="h-means">
+          <h2 id="h-means">What this means for your project</h2>
+          <p>For your app, the same three checks come first: a spend cap that fails closed, purchases verified on the server, and store requirements built in before review.</p><p>The release pipeline turns signing and upload into one command, so shipping a build is routine.</p>
+        </section>
+        <div class="cs-cta">
+          <h2>Want this for your project?</h2>
+          <p>Related offer: iOS release pipeline, fixed quote per project. Scope and price are agreed before any build.</p>
+          <div class="actions">
+          <a class="btn js-upwork" hidden rel="noopener">Hire me on Upwork</a>
+      <p class="pending js-upwork-pending">Upwork profile link coming soon</p>
+          <a class="btn btn-quiet" href="../index.html#lanes">All offers</a>
+          </div>
+        </div>
+        <nav class="pager" aria-label="Case studies"><a href="owner-run-catalogue-site.html">&larr; A catalogue site the owner runs herself</a><a href="../index.html#work">All case studies &rarr;</a></nav>
+      </div>
+      <aside aria-label="Case facts">
+        <dl class="facts">
+          <dt>Lane</dt><dd>Web and iOS builds</dd>
+          <dt>Project</dt><dd>Visa Buddy, my own iOS app</dd>
+          <dt>Status</dt><dd>Visa Buddy · never submitted · no users</dd>
+          <dt>Stack</dt><dd>Swift and SwiftUI, StoreKit 2, WidgetKit, Supabase auth, storage and edge functions, Claude behind a server-side proxy, GitHub Actions.</dd>
+          
+          <dt>Related offer</dt><dd>iOS release pipeline, fixed quote per project</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 S.A. Rafae Musharraf. Claude Code and AI systems engineering.</p>
+    <p><a href="../llms.txt">llms.txt</a> · <a href="https://github.com/rafaemush/claude-code-fieldkit">Toolkit on GitHub</a></p>
+  </div>
+</footer>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

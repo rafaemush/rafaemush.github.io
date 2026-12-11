@@ -1,0 +1,49 @@
+# S.A. Rafae Musharraf
+
+> Claude Code and AI-built systems made safe to run in production. Solo engineering consultancy. Fixed-scope work, quoted before any build, hired through Upwork.
+
+Honest baseline: my own products (OilFlow, Resolve, BlockBuddy, Visa Buddy) are all pre-revenue. The site sells engineering, shown with measured results.
+
+## Services and offers (opening prices, USD)
+
+### 01. Claude Code team setup
+- Governed Claude Code setup: $300 to $600. Hooks, permission rules, subagents, a CLAUDE.md audit, one quality gate and CI.
+
+### 02. AI agents and automations
+- Agent safety review and LLM spend-cap retrofit: from $500. Approval gates, prompt fences, outbound-call limits and a fail-closed daily cost cap on your existing agent.
+- Custom MCP server or Claude Code plugin: from $350. A small, tested server or plugin that gives Claude Code access to your system, with clear limits.
+
+### 03. AI-built app rescue
+- 48 to 72 hour production and security audit: $450 to $750. For apps built with Lovable, Bolt, Replit, Cursor or v0. Red, yellow and green findings. The fee is credited toward the fix.
+- Supabase security audit with written proof: $190 to $500. What the public key can read or call, shown with requests, then closed and re-tested.
+
+### 04. Web and iOS builds
+- Self-service site with an editing panel: fixed quote per project. A fast static site the owner edits through a simple panel, with a publish step that checks each change.
+- iOS release pipeline: fixed quote per project. Signing, build and upload wired to one command and a tagged release in CI.
+
+## Case studies
+
+- [Running a 1,539-commit production system solo with a Claude Code harness](https://rafaemush.github.io/case-studies/solo-production-harness.html): Committed hooks with tests, a verifier that defaults to FAILED, one quality gate, and over 200 post-mortems each tied to a check. Status: OilFlow is pre-revenue and never had a paying customer; the live site is currently off. I show it as an engineering case study.
+- [The audit that catches what AI-built apps hide](https://rafaemush.github.io/case-studies/ai-app-hidden-failures.html): Phantom tables, jobs that succeed and write nothing, fail-open checks and fake-green tests, found and fixed with tooling. Status: OilFlow is pre-revenue and never had a paying customer; the live site is currently off. I show it as an engineering case study.
+- [Closing a Supabase data exposure](https://rafaemush.github.io/case-studies/supabase-exposure-closed.html): About 116K rows readable with the public key and 22 privileged functions callable by anyone. Closed; anon now gets 401. Status: OilFlow is pre-revenue and never had a paying customer; the live site is currently off. I show it as an engineering case study.
+- [A two-week API with 17 deploy gates and mutation-tested guardrails](https://rafaemush.github.io/case-studies/two-week-api-17-gates.html): Resolve: a multi-tenant API built in 14 days with Claude Code, behind a 17-gate deploy pipeline and 29 guardrail mutations. Status: Deployed. Resolve is pre-revenue; it has no paying customer.
+- [An agent that can only propose](https://rafaemush.github.io/case-studies/propose-only-agent.html): BlockBuddy: the model drafts, deterministic code checks twice, and nothing runs without a hash-bound human click and a signed receipt. Status: BlockBuddy is a testnet-only demo, built and tested offline against simulated chains and not yet run live. It is pre-revenue with no users.
+- [A catalogue site the owner runs herself](https://rafaemush.github.io/case-studies/owner-run-catalogue-site.html): A made-to-order fashion label's site with an editing panel. The owner grew the catalogue from 10 to 31 pieces on her own. Status: Live since July 2026. Shared with the owner's permission pending, so the label's name, link and screenshots are withheld.
+- [An AI iOS app built to submission-ready](https://rafaemush.github.io/case-studies/ai-ios-app-submission-ready.html): Visa Buddy: a native SwiftUI app with a fail-closed spend cap, purchase checks moved to the server and a one-command release pipeline. Status: Never submitted to App Review. Paused before App Store submission; no users.
+
+## How I work
+
+- Verify, refute, ship: a separate reviewer tries to prove each change wrong; an agent never grades its own work.
+- Five build states, never merged: designed, built, gate-green, deployed, live-verified.
+- Quote before build: fixed scope, price and acceptance checks first.
+- Your model keys stay yours: model usage runs on the client's own API key or seat.
+
+## Open source
+
+- [Claude Code Fieldkit](https://github.com/rafaemush/claude-code-fieldkit): Claude Code plugin marketplace (harness, rescue, agentcraft). MIT. Being published.
+- [@oilflow/mcp-server](https://www.npmjs.com/package/@oilflow/mcp-server): MCP server on npm with 9 annotated tools and offline-verifiable signed receipts. Outside adoption so far is near zero.
+- [Resolve](https://github.com/rafaemush/resolve): source of the API in case study 4. Resolve is deployed and pre-revenue; it has no paying customer.
+
+## Contact
+
+Hire through Upwork. The profile link is on the home page: https://rafaemush.github.io/

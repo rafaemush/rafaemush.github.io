@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Running a 1,539-commit production system solo with a Claude Code harness · S.A. Rafae Musharraf</title>
+<meta name="description" content="Committed hooks with tests, a verifier that defaults to FAILED, one quality gate, and over 200 post-mortems each tied to a check. OilFlow, pre-revenue; site currently offline.">
+<meta name="author" content="S.A. Rafae Musharraf">
+<link rel="canonical" href="https://rafaemush.github.io/case-studies/solo-production-harness.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Running a 1,539-commit production system solo with a Claude Code harness · S.A. Rafae Musharraf">
+<meta property="og:description" content="Committed hooks with tests, a verifier that defaults to FAILED, one quality gate, and over 200 post-mortems each tied to a check. OilFlow, pre-revenue; site currently offline.">
+<meta property="og:url" content="https://rafaemush.github.io/case-studies/solo-production-harness.html">
+<meta name="theme-color" content="#0f5f52">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span aria-hidden="true">&gt;_</span>S.A. Rafae Musharraf</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="../index.html#lanes">Services</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#how">How I work</a></li>
+        <li><a href="../index.html#oss">Open source</a></li>
+        <li><a href="../index.html#hire">Hire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <header class="cs-head">
+      <p class="crumb"><a href="../index.html#work">Case studies</a> / 01</p>
+      <p class="eyebrow">Claude Code team setup</p>
+      <h1>Running a 1,539-commit production system solo with a Claude Code harness</h1>
+      <p class="lede">Committed hooks with tests, a verifier that defaults to FAILED, one quality gate, and over 200 post-mortems each tied to a check.</p>
+      <p class="status"><b>Status</b>OilFlow is pre-revenue and never had a paying customer; the live site is currently off. I show it as an engineering case study.</p>
+    </header>
+    <div class="cs-body">
+      <div class="cs-main">
+        <section aria-labelledby="h-problem">
+          <h2 id="h-problem">Problem</h2>
+          <p>One engineer, one large codebase, and an AI pair that writes most of the code. Speed is not the hard part. The hard part is keeping the work safe when nobody else is reviewing it.</p><p>An agent can run a destructive git command, hardcode a model ID, or report a task as done without proof. The harness had to make the safe path the default and make mistakes fail loudly.</p>
+        </section>
+        <section aria-labelledby="h-done">
+          <h2 id="h-done">What was done</h2>
+        <ul>
+          <li>Shipped team-committed Claude Code hooks (SessionStart, PreToolUse, PostToolUse, PreCompact) that block destructive git and deploy commands, with a test suite.</li>
+          <li>Set up independent verifier, refuter and simplifier subagents. The verifier is read-only, and its default verdict is FAILED until evidence says otherwise.</li>
+          <li>Built one fail-closed quality gate shared by the autopilot, the pre-push hook and CI, with baselines so only new regressions fail.</li>
+          <li>Cut an always-loaded CLAUDE.md from 693 to 196 lines, then built an eval that removes one block at a time to measure what each block changes.</li>
+          <li>Put every model ID behind one chokepoint with a release runbook, so a model upgrade is a single config change. A hook flags hardcoded model IDs anywhere else.</li>
+          <li>Ran parallel Claude Code sessions safely with git worktrees, plus a hook that blocks a bare <code>git add -A</code>.</li>
+          <li>Built a branch-only autopilot that needs acceptance criteria and evidence before a task counts as done. Production, publishing and the main branch stay with a human.</li>
+          <li>Shipped honesty checks as code: a CI claim guard that scans public copy against a banned-claims list and blocks false compliance claims.</li>
+          <li>Kept a 75-item harness register in which every piece of scaffolding has a testable removal condition.</li>
+        </ul>
+        </section>
+        <section aria-labelledby="h-result">
+          <h2 id="h-result">Measured result</h2>
+        <ul class="results">
+          <li>Built OilFlow, a compliance-screening platform, solo with Claude Code as the pair engineer: 1,539 commits over about six months, 1,287 co-authored by Claude, across several Claude model generations, with 256 numbered Postgres migrations. OilFlow is pre-revenue.</li>
+          <li>Wrote over 200 dated post-mortems, each required to name the check that enforces it.</li>
+          <li>Opened 44 pull requests in three weeks on OilFlow using plan-gated, adversarially reviewed agent workflows. That is engineering throughput, not revenue.</li>
+          <li>Across my projects, wrote over 40 multi-agent Claude Code workflow scripts: adversarial skeptics, a builder with two checkers, a refix and a confirmer in git worktrees, design panels and pre-send reviews.</li>
+          <li>Over 2,300 test functions; recorded gate runs of 2.6k to 3.1k pytest plus 635 to 772 vitest tests passing.</li>
+        </ul>
+        </section>
+        <section aria-labelledby="h-stack">
+          <h2 id="h-stack">Stack</h2>
+          <p>Claude Code hooks, subagents and slash commands; git worktrees; Python and pytest; TypeScript and vitest; Postgres; GitHub Actions.</p>
+        </section>
+        <section aria-labelledby="h-means">
+          <h2 id="h-means">What this means for your project</h2>
+          <p>You get the same rails, sized to your repo: hooks committed to the repo so every teammate runs them, a verifier that assumes failure until shown proof, and one gate that runs the same way on a laptop, before push and in CI.</p><p>The hooks ship with tests, so you can remove a rule and watch a test fail. Your CLAUDE.md gets cut to what actually changes behaviour.</p>
+        </section>
+        <div class="cs-cta">
+          <h2>Want this for your project?</h2>
+          <p>Related offer: Governed Claude Code setup, from $300. Scope and price are agreed before any build.</p>
+          <div class="actions">
+          <a class="btn js-upwork" hidden rel="noopener">Hire me on Upwork</a>
+      <p class="pending js-upwork-pending">Upwork profile link coming soon</p>
+          <a class="btn btn-quiet" href="../index.html#lanes">All offers</a>
+          </div>
+        </div>
+        <nav class="pager" aria-label="Case studies"><a href="../index.html#work">&larr; All case studies</a><a href="ai-app-hidden-failures.html">The audit that catches what AI-built apps hide &rarr;</a></nav>
+      </div>
+      <aside aria-label="Case facts">
+        <dl class="facts">
+          <dt>Lane</dt><dd>Claude Code team setup</dd>
+          <dt>Project</dt><dd>OilFlow, my own compliance-screening platform</dd>
+          <dt>Status</dt><dd>OilFlow · pre-revenue · site offline</dd>
+          <dt>Stack</dt><dd>Claude Code hooks, subagents and slash commands; git worktrees; Python and pytest; TypeScript and vitest; Postgres; GitHub Actions.</dd>
+          
+          <dt>Related offer</dt><dd>Governed Claude Code setup, from $300</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 S.A. Rafae Musharraf. Claude Code and AI systems engineering.</p>
+    <p><a href="../llms.txt">llms.txt</a> · <a href="https://github.com/rafaemush/claude-code-fieldkit">Toolkit on GitHub</a></p>
+  </div>
+</footer>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>

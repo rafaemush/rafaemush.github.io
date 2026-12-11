@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A two-week API with 17 deploy gates and mutation-tested guardrails · S.A. Rafae Musharraf</title>
+<meta name="description" content="Resolve: a multi-tenant API built in 14 days with Claude Code, behind a 17-gate deploy pipeline and 29 guardrail mutations. Deployed, pre-revenue.">
+<meta name="author" content="S.A. Rafae Musharraf">
+<link rel="canonical" href="https://rafaemush.github.io/case-studies/two-week-api-17-gates.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="A two-week API with 17 deploy gates and mutation-tested guardrails · S.A. Rafae Musharraf">
+<meta property="og:description" content="Resolve: a multi-tenant API built in 14 days with Claude Code, behind a 17-gate deploy pipeline and 29 guardrail mutations. Deployed, pre-revenue.">
+<meta property="og:url" content="https://rafaemush.github.io/case-studies/two-week-api-17-gates.html">
+<meta name="theme-color" content="#0f5f52">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><span aria-hidden="true">&gt;_</span>S.A. Rafae Musharraf</a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="../index.html#lanes">Services</a></li>
+        <li><a href="../index.html#work">Case studies</a></li>
+        <li><a href="../index.html#how">How I work</a></li>
+        <li><a href="../index.html#oss">Open source</a></li>
+        <li><a href="../index.html#hire">Hire</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <header class="cs-head">
+      <p class="crumb"><a href="../index.html#work">Case studies</a> / 04</p>
+      <p class="eyebrow">Claude Code team setup</p>
+      <h1>A two-week API with 17 deploy gates and mutation-tested guardrails</h1>
+      <p class="lede">Resolve: a multi-tenant API built in 14 days with Claude Code, behind a 17-gate deploy pipeline and 29 guardrail mutations.</p>
+      <p class="status"><b>Status</b>Deployed. Resolve is pre-revenue; it has no paying customer.</p>
+    </header>
+    <div class="cs-body">
+      <div class="cs-main">
+        <section aria-labelledby="h-problem">
+          <h2 id="h-problem">Problem</h2>
+          <p>A small API that handles money and tenant data has to be right on day one. Building it fast with an AI pair is easy. Knowing that each deploy is safe is the hard part.</p><p>The pipeline had to stop on any red check, and the guardrails had to be proven to work, not just present.</p>
+        </section>
+        <section aria-labelledby="h-done">
+          <h2 id="h-done">What was done</h2>
+        <ul>
+          <li>Built a 17-gate deploy pipeline that stops on any red gate and checks the live commit SHA after each deploy.</li>
+          <li>Proved the safety rails work with mutation tests: 29 mutations, each disabling one rail, must turn the test suite red.</li>
+          <li>Set up nightly, cost-capped live LLM evals in CI, with recorded fixtures for repeatable offline replay.</li>
+          <li>Built a Postgres-driven scheduler that fans work out to one serverless call per job with signed dispatch, staying within Cloudflare Workers Free limits.</li>
+          <li>Built self-serve trial API keys with fail-closed abuse limits, verified live.</li>
+          <li>Built card checkout through a merchant of record with signed webhooks, idempotent credit grants and refund and chargeback reversal, verified with live test events. No real customer payment yet.</li>
+        </ul>
+        </section>
+        <section aria-labelledby="h-result">
+          <h2 id="h-result">Measured result</h2>
+        <ul class="results">
+          <li>Designed, built and deployed Resolve, a multi-tenant API on Cloudflare Workers and Supabase, in 14 days with Claude Code: 89 commits, every one co-authored by Claude. Resolve is pre-revenue.</li>
+          <li>About 19K lines of TypeScript, 80 test files (1,092 tests at the last recorded gate), 23 SQL migrations and a 30-path OpenAPI 3.1 contract.</li>
+          <li>On a self-authored 90-case adversarial suite, Resolve scored 90/90 with zero false positives after a prompt-shape fix.</li>
+        </ul>
+        </section>
+        <section aria-labelledby="h-stack">
+          <h2 id="h-stack">Stack</h2>
+          <p>TypeScript, Cloudflare Workers, Supabase Postgres, OpenAPI 3.1, GitHub Actions, Claude Code.</p>
+        </section>
+        <section aria-labelledby="h-means">
+          <h2 id="h-means">What this means for your project</h2>
+          <p>Your deploys get gates that stop on red and confirm the live commit afterwards, so "merged" and "live" are never confused.</p><p>Your guardrails get mutation tests: each rail is switched off on purpose and a test must fail. If nothing fails, the rail was not protecting anything.</p>
+        </section>
+        <div class="cs-cta">
+          <h2>Want this for your project?</h2>
+          <p>Related offer: Governed Claude Code setup with one quality gate and CI, from $300. Scope and price are agreed before any build.</p>
+          <div class="actions">
+          <a class="btn js-upwork" hidden rel="noopener">Hire me on Upwork</a>
+      <p class="pending js-upwork-pending">Upwork profile link coming soon</p>
+          <a class="btn btn-quiet" href="../index.html#lanes">All offers</a>
+          </div>
+        </div>
+        <nav class="pager" aria-label="Case studies"><a href="supabase-exposure-closed.html">&larr; Closing a Supabase data exposure</a><a href="propose-only-agent.html">An agent that can only propose &rarr;</a></nav>
+      </div>
+      <aside aria-label="Case facts">
+        <dl class="facts">
+          <dt>Lane</dt><dd>Claude Code team setup</dd>
+          <dt>Project</dt><dd>Resolve, my own API product</dd>
+          <dt>Status</dt><dd>Resolve · deployed · pre-revenue</dd>
+          <dt>Stack</dt><dd>TypeScript, Cloudflare Workers, Supabase Postgres, OpenAPI 3.1, GitHub Actions, Claude Code.</dd>
+          <dt>Source</dt><dd><a href="https://github.com/rafaemush/resolve">github.com/rafaemush/resolve</a></dd>
+          <dt>Related offer</dt><dd>Governed Claude Code setup with one quality gate and CI, from $300</dd>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 S.A. Rafae Musharraf. Claude Code and AI systems engineering.</p>
+    <p><a href="../llms.txt">llms.txt</a> · <a href="https://github.com/rafaemush/claude-code-fieldkit">Toolkit on GitHub</a></p>
+  </div>
+</footer>
+<script src="../config.js"></script>
+<script src="../site.js"></script>
+</body>
+</html>
