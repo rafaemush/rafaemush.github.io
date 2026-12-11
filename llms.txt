@@ -40,7 +40,7 @@ Honest baseline: my own products (OilFlow, Resolve, BlockBuddy, Visa Buddy) are 
 
 ## Open source
 
-- [Claude Code Fieldkit](https://github.com/rafaemush/claude-code-fieldkit): Claude Code plugin marketplace (harness, rescue, agentcraft). MIT. Being published.
+- [Claude Code Fieldkit](https://github.com/rafaemush/claude-code-fieldkit): Claude Code plugin marketplace (harness, rescue, agentcraft). MIT. 277 tests in CI.
 - [@oilflow/mcp-server](https://www.npmjs.com/package/@oilflow/mcp-server): MCP server on npm with 9 annotated tools and offline-verifiable signed receipts. Outside adoption so far is near zero.
 - [Resolve](https://github.com/rafaemush/resolve): source of the API in case study 4. Resolve is deployed and pre-revenue; it has no paying customer.
 
